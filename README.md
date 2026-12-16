@@ -40,3 +40,13 @@ Administration : http://127.0.0.1:8000/admin/
 - La version initiale ne traite pas les paiements en ligne.
 - Une réservation est enregistrée avec le statut « En attente ». Le gestionnaire ou l'administrateur peut la confirmer depuis l'administration.
 - Pour un vrai déploiement, configurez `DEBUG=False`, `ALLOWED_HOSTS`, une base PostgreSQL et des variables d'environnement pour `SECRET_KEY`.
+## Équipe du projet
+
+- Anas Oukha
+- Ayoub Moussaoui
+
+## Collaboration
+
+Le projet FOOTMATCH est développé en collaboration.
+Les membres utilisent Git et GitHub pour partager le code,
+suivre les modifications et organiser le travail.
