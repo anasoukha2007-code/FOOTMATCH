@@ -10,18 +10,20 @@ SECRET_KEY = os.environ.get(
 )
 
 DEBUG = os.environ.get("DEBUG", "True") == "True"
-
 ALLOWED_HOSTS = [
     host.strip()
     for host in os.environ.get(
-        "ALLOWED_HOSTS", "localhost,127.0.0.1"
+        "ALLOWED_HOSTS",
+        "localhost,127.0.0.1"
     ).split(",")
     if host.strip()
 ]
+
 CSRF_TRUSTED_ORIGINS = [
     origin.strip()
     for origin in os.environ.get(
-        "CSRF_TRUSTED_ORIGINS", ""
+        "CSRF_TRUSTED_ORIGINS",
+        ""
     ).split(",")
     if origin.strip()
 ]
