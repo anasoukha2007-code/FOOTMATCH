@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Terrains de football | FOOTMATCH{% endblock %}
+{% block content %}
+<section class="hero p-4 p-md-5 mb-4">
+  <h1 class="display-5 fw-bold">Réservez votre terrain de football</h1>
+  <p class="lead mb-0">Trouvez un terrain, consultez les disponibilités et réservez votre créneau.</p>
+</section>
+<form method="get" class="card card-body shadow-sm mb-4">
+  <label class="form-label" for="id_city">Rechercher par ville</label>
+  <div class="input-group">
+    {{ form.city }}
+    <button class="btn btn-success">Rechercher</button>
+    <a class="btn btn-outline-secondary" href="{% url 'home' %}">Réinitialiser</a>
+  </div>
+</form>
+<h2 class="h4 mb-3">Terrains disponibles</h2>
+<div class="row g-3">
+{% for field in fields %}
+  <div class="col-md-6 col-lg-4">
+    <div class="card h-100 shadow-sm"><div class="card-body">
+      <span class="badge bg-success mb-2">{{ field.city }}</span>
+      <h3 class="h5">{{ field.name }}</h3>
+      <p class="text-secondary">{{ field.address }}</p>
+      <p class="price">{{ field.price_per_hour }} DH / heure</p>
+      <a class="btn btn-success" href="{% url 'field_detail' field.id %}">Voir les détails</a>
+    </div></div>
+  </div>
+{% empty %}
+  <p>Aucun terrain trouvé. L'administrateur doit d'abord ajouter des terrains.</p>
+{% endfor %}
+</div>
+{% endblock %}
