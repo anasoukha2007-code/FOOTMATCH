@@ -1,32 +1,245 @@
+
 {% extends "base.html" %}
-{% block title %}Terrains de football | FOOTMATCH{% endblock %}
+
+{% block title %}Accueil | FOOTMATCH{% endblock %}
+
+{% block extra_css %}
+<style>
+  .home-hero {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(120deg, #071b2c 15%, #0c5038 100%);
+    border-radius: 22px;
+    padding: 65px 45px;
+    color: white;
+    margin-bottom: 35px;
+  }
+
+  .home-hero::after {
+    content: "⚽";
+    position: absolute;
+    right: 7%;
+    top: 10%;
+    font-size: 150px;
+    opacity: .12;
+  }
+
+  .hero-label {
+    color: #22c55e;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 13px;
+  }
+
+  .home-hero h1 {
+    max-width: 650px;
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 900;
+    line-height: 1.15;
+  }
+
+  .home-hero p {
+    color: #d5e4dc;
+    max-width: 580px;
+    font-size: 17px;
+  }
+
+  .search-box {
+    border: 0;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 5px 25px rgba(7, 27, 44, .07);
+  }
+
+  .section-title {
+    color: #071b2c;
+    font-weight: 900;
+  }
+
+  .field-card {
+    height: 100%;
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid #e8eef1;
+    box-shadow: 0 5px 18px rgba(7, 27, 44, .06);
+    transition: .25s;
+  }
+
+  .field-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(7, 27, 44, .12);
+  }
+
+  .field-top {
+    height: 115px;
+    background: linear-gradient(135deg, #102b40, #16804b);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 55px;
+  }
+
+  .field-content {
+    padding: 22px;
+  }
+
+  .city-badge {
+    display: inline-block;
+    background: #e4f8eb;
+    color: #15803d;
+    padding: 6px 12px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 800;
+  }
+
+  .field-name {
+    color: #071b2c;
+    font-weight: 800;
+    margin-top: 13px;
+  }
+
+  .field-address {
+    color: #718096;
+    min-height: 42px;
+  }
+
+  .field-price {
+    color: #16a34a;
+    font-size: 20px;
+    font-weight: 900;
+  }
+
+  .empty-fields {
+    background: white;
+    border-radius: 15px;
+    padding: 35px;
+    text-align: center;
+    color: #64748b;
+  }
+
+  @media(max-width: 576px) {
+    .home-hero {
+      padding: 35px 23px;
+    }
+
+    .home-hero::after {
+      font-size: 85px;
+      right: 5%;
+      top: 5%;
+    }
+  }
+</style>
+{% endblock %}
+
 {% block content %}
-<section class="hero p-4 p-md-5 mb-4">
-  <h1 class="display-5 fw-bold">Réservez votre terrain de football</h1>
-  <p class="lead mb-0">Trouvez un terrain, consultez les disponibilités et réservez votre créneau.</p>
+
+<section class="home-hero">
+  <span class="hero-label">Bienvenue sur FOOTMATCH</span>
+
+  <h1 class="mt-3 mb-3">
+    Le football commence par un bon terrain.
+  </h1>
+
+  <p class="mb-4">
+    Découvrez les terrains disponibles près de chez vous,
+    consultez leurs informations et réservez votre prochain match.
+  </p>
+
+  <a href="#terrains" class="btn btn-success btn-lg">
+    Découvrir les terrains →
+  </a>
 </section>
-<form method="get" class="card card-body shadow-sm mb-4">
-  <label class="form-label" for="id_city">Rechercher par ville</label>
-  <div class="input-group">
-    {{ form.city }}
-    <button class="btn btn-success">Rechercher</button>
-    <a class="btn btn-outline-secondary" href="{% url 'home' %}">Réinitialiser</a>
+
+<section class="search-box card mb-5">
+  <h2 class="h5 fw-bold mb-3">Trouver un terrain</h2>
+
+  <form method="get">
+    <label class="form-label fw-semibold" for="id_city">
+      Rechercher par ville
+    </label>
+
+    <div class="input-group">
+      {{ form.city }}
+      <button type="submit" class="btn btn-success px-4">
+        Rechercher
+      </button>
+
+      <a class="btn btn-outline-secondary"
+         href="{% url 'home' %}">
+        Réinitialiser
+      </a>
+    </div>
+  </form>
+</section>
+
+<section id="terrains">
+
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <span class="hero-label">À vous de jouer</span>
+      <h2 class="section-title mt-1">Nos terrains disponibles</h2>
+    </div>
   </div>
-</form>
-<h2 class="h4 mb-3">Terrains disponibles</h2>
-<div class="row g-3">
-{% for field in fields %}
-  <div class="col-md-6 col-lg-4">
-    <div class="card h-100 shadow-sm"><div class="card-body">
-      <span class="badge bg-success mb-2">{{ field.city }}</span>
-      <h3 class="h5">{{ field.name }}</h3>
-      <p class="text-secondary">{{ field.address }}</p>
-      <p class="price">{{ field.price_per_hour }} DH / heure</p>
-      <a class="btn btn-success" href="{% url 'field_detail' field.id %}">Voir les détails</a>
-    </div></div>
+
+  <div class="row g-4">
+
+    {% for field in fields %}
+      <div class="col-md-6 col-lg-4">
+
+        <article class="field-card">
+
+          <div class="field-top">
+            ⚽
+          </div>
+
+          <div class="field-content">
+
+            <span class="city-badge">
+              {{ field.city }}
+            </span>
+
+            <h3 class="h5 field-name">
+              {{ field.name }}
+            </h3>
+
+            <p class="field-address">
+              📍 {{ field.address }}
+            </p>
+
+            <div class="d-flex justify-content-between align-items-center mt-3">
+              <div class="field-price">
+                {{ field.price_per_hour }} DH
+                <small class="text-secondary fs-6">/ heure</small>
+              </div>
+            </div>
+
+            <a class="btn btn-success w-100 mt-3"
+               href="{% url 'field_detail' field.id %}">
+              Voir les détails →
+            </a>
+
+          </div>
+        </article>
+
+      </div>
+
+    {% empty %}
+      <div class="col-12">
+        <div class="empty-fields">
+          <div class="fs-1 mb-2">⚽</div>
+          <h3 class="h5 fw-bold">Aucun terrain trouvé</h3>
+          <p class="mb-0">
+            Essayez une autre ville ou demandez à l'administrateur
+            d'ajouter des terrains.
+          </p>
+        </div>
+      </div>
+    {% endfor %}
+
   </div>
-{% empty %}
-  <p>Aucun terrain trouvé. L'administrateur doit d'abord ajouter des terrains.</p>
-{% endfor %}
-</div>
+</section>
+
 {% endblock %}

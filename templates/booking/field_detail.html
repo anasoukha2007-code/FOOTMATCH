@@ -1,27 +1,194 @@
+
 {% extends "base.html" %}
+
 {% block title %}{{ field.name }} | FOOTMATCH{% endblock %}
+
+{% block extra_css %}
+<style>
+  .back-link {
+    color: #16804b;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .detail-hero {
+    background: linear-gradient(120deg, #071b2c, #126b43);
+    color: white;
+    border-radius: 20px;
+    padding: 35px;
+    margin-top: 20px;
+  }
+
+  .detail-icon {
+    font-size: 65px;
+    margin-bottom: 15px;
+  }
+
+  .detail-city {
+    display: inline-block;
+    background: #22c55e;
+    color: #071b2c;
+    font-weight: 800;
+    padding: 7px 15px;
+    border-radius: 30px;
+    font-size: 13px;
+  }
+
+  .detail-price {
+    font-size: 25px;
+    color: #22c55e;
+    font-weight: 900;
+  }
+
+  .info-card, .slots-card {
+    background: white;
+    border: 0;
+    border-radius: 17px;
+    box-shadow: 0 5px 20px rgba(7, 27, 44, .06);
+  }
+
+  .slot-item {
+    padding: 18px 5px;
+    border-bottom: 1px solid #edf1f4;
+  }
+
+  .slot-item:last-child {
+    border-bottom: 0;
+  }
+
+  .slot-date {
+    font-weight: 800;
+    color: #071b2c;
+  }
+
+  .slot-time {
+    color: #64748b;
+    font-size: 14px;
+  }
+
+  .available-badge {
+    background: #e4f8eb;
+    color: #15803d;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 800;
+  }
+
+  .empty-slots {
+    background: #f8fafc;
+    padding: 30px;
+    text-align: center;
+    border-radius: 12px;
+    color: #64748b;
+  }
+</style>
+{% endblock %}
+
 {% block content %}
-<a href="{% url 'home' %}" class="text-decoration-none">← Retour aux terrains</a>
-<div class="card shadow-sm mt-3 mb-4"><div class="card-body p-4">
-  <span class="badge bg-success">{{ field.city }}</span>
-  <h1 class="h2 mt-2">{{ field.name }}</h1>
-  <p>{{ field.address }}</p>
-  <p>{{ field.description|default:"Aucune description pour le moment." }}</p>
-  <p class="price fs-5">{{ field.price_per_hour }} DH / heure</p>
-</div></div>
-<h2 class="h4">Créneaux disponibles</h2>
-<div class="card shadow-sm"><div class="card-body">
-{% for slot in slots %}
-  <div class="d-flex flex-wrap justify-content-between align-items-center border-bottom py-3">
-    <div><strong>{{ slot.date }}</strong><br><span class="text-secondary">{{ slot.start_time }} – {{ slot.end_time }}</span></div>
-    {% if user.is_authenticated %}
-      <form method="post" action="{% url 'reserve_slot' slot.id %}">{% csrf_token %}<button class="btn btn-success">Réserver</button></form>
-    {% else %}
-      <a class="btn btn-outline-success" href="{% url 'login' %}?next={{ request.path }}">Connectez-vous pour réserver</a>
-    {% endif %}
+
+<a href="{% url 'home' %}" class="back-link">
+  ← Retour aux terrains
+</a>
+
+<section class="detail-hero">
+  <div class="detail-icon">⚽</div>
+
+  <span class="detail-city">{{ field.city }}</span>
+
+  <h1 class="display-6 fw-bold mt-3">
+    {{ field.name }}
+  </h1>
+
+  <p class="mb-3">
+    📍 {{ field.address }}
+  </p>
+
+  <div class="detail-price">
+    {{ field.price_per_hour }} DH
+    <small class="fs-6 text-white">/ heure</small>
   </div>
-{% empty %}
-  <p class="mb-0">Aucun créneau disponible pour le moment.</p>
-{% endfor %}
-</div></div>
+</section>
+
+<div class="row g-4 mt-2">
+
+  <div class="col-lg-5">
+    <div class="info-card p-4 h-100">
+      <h2 class="h5 fw-bold mb-3">À propos du terrain</h2>
+
+      <p class="text-secondary mb-0">
+        {{ field.description|default:"Aucune description pour le moment." }}
+      </p>
+
+      <hr>
+
+      <div class="fw-semibold mb-2">📍 Localisation</div>
+      <p class="text-secondary">{{ field.city }} — {{ field.address }}</p>
+
+      <div class="fw-semibold mb-2">💰 Tarif</div>
+      <p class="text-success fw-bold mb-0">
+        {{ field.price_per_hour }} DH / heure
+      </p>
+    </div>
+  </div>
+
+  <div class="col-lg-7">
+    <div class="slots-card p-4">
+
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h5 fw-bold mb-0">Créneaux disponibles</h2>
+        <span class="available-badge">Réservation</span>
+      </div>
+
+      {% for slot in slots %}
+
+        <div class="slot-item d-flex flex-wrap justify-content-between align-items-center gap-3">
+
+          <div>
+            <div class="slot-date">
+              📅 {{ slot.date }}
+            </div>
+
+            <div class="slot-time">
+              🕒 {{ slot.start_time }} – {{ slot.end_time }}
+            </div>
+          </div>
+
+          {% if user.is_authenticated %}
+
+            <form method="post" action="{% url 'reserve_slot' slot.id %}">
+              {% csrf_token %}
+              <button type="submit" class="btn btn-success px-4">
+                Réserver →
+              </button>
+            </form>
+
+          {% else %}
+
+            <a class="btn btn-outline-success"
+               href="{% url 'login' %}?next={{ request.path }}">
+              Connectez-vous pour réserver
+            </a>
+
+          {% endif %}
+
+        </div>
+
+      {% empty %}
+
+        <div class="empty-slots">
+          <div class="fs-1 mb-2">🗓️</div>
+          <h3 class="h6 fw-bold">Aucun créneau disponible</h3>
+          <p class="mb-0">
+            Revenez plus tard pour consulter les disponibilités.
+          </p>
+        </div>
+
+      {% endfor %}
+
+    </div>
+  </div>
+
+</div>
+
 {% endblock %}
